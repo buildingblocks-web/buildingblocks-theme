@@ -1,0 +1,6 @@
+.subtitle-text {
+    & + .btns-wrapper,
+    & + .content-block {
+        margin-top: 1em;
+    }
+}

@@ -1,0 +1,244 @@
+.device-slides {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: calc(100% - 20px);
+  height: calc(100% - 15px);
+  background-color: var(--color-white);
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 700px) {
+  .device-slides {
+    height: calc(100% - 20px);
+  }
+}
+.device-slides .slide {
+  position: relative;
+  z-index: -1;
+  background-color: var(--color-white);
+  width: 100%;
+  height: 100%;
+  transition: transform 500ms ease-out;
+}
+.device-slides .slide-1 {
+  background-color: var(--color-primarydark);
+}
+.device-slides .slide-content {
+  padding: 10em 1em;
+  color: var(--color-primarydark);
+}
+@media (max-width: 700px) {
+  .device-slides .slide-content {
+    padding: 0 1em;
+    padding-top: 6.5em;
+  }
+}
+.device-slides .slide-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5em;
+  height: 5em;
+  background-image: url("/wp-content/themes/buildingblocks/assets/svgs/light-bulb.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: translate(-50%, 3em);
+}
+@media (max-width: 700px) {
+  .device-slides .slide-content::before {
+    width: 3em;
+    height: 3em;
+  }
+}
+.device-slides .mobile {
+  text-align: left;
+}
+.device-slides .mobile p {
+  color: var(--color-primarydark);
+}
+@media (min-width: 701px) {
+  .device-slides .mobile {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .device-slides .mobile {
+    text-align: center;
+  }
+}
+.device-slides .desktop-mobile {
+  text-align: center !important;
+}
+.device-slides .desktop-mobile + .mobile {
+  margin-top: 1em;
+}
+
+.scrolling-sections {
+  --container-gap: 6em;
+}
+@media (max-width: 1000px) {
+  .scrolling-sections {
+    --container-gap: 3em;
+  }
+}
+.scrolling-sections {
+  position: relative;
+  background-color: var(--color-primarydark);
+}
+.scrolling-sections .scrolling-section-1 {
+  position: relative;
+  overflow: hidden;
+}
+.scrolling-sections .scrolling-section-1 .container {
+  padding-bottom: 11em;
+}
+.scrolling-sections .scrolling-section-1::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 150%;
+  height: 200%;
+  background-color: var(--color-primarydark);
+  background-image: linear-gradient(135deg, var(--color-mix) 0, var(--color-primarydark) 34%, var(--color-primary) 62%, var(--color-mix) 100%);
+  transform: translate(-50%, -50%);
+}
+.scrolling-sections .scrolling-section-1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20em;
+  height: 20em;
+  background-image: url("/wp-content/themes/buildingblocks/assets/svgs/big-block.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: translate(20%, 44%);
+}
+@media (max-width: 500px) {
+  .scrolling-sections .scrolling-section-1::after {
+    width: 15em;
+    height: 15em;
+  }
+}
+.scrolling-sections .grid-wrapper {
+  display: grid;
+  gap: var(--container-gap);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .scrolling-sections .grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+.scrolling-sections .container {
+  position: relative;
+  z-index: 1;
+  padding: 14em 3em;
+  padding-left: 9em;
+  color: var(--color-white);
+}
+@media (max-width: 900px) {
+  .scrolling-sections .container {
+    padding-left: 4em;
+  }
+}
+@media (max-width: 700px) {
+  .scrolling-sections .container {
+    padding: 11em 3em;
+    padding-left: 2em;
+  }
+}
+.scrolling-sections .device-section {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  align-items: flex-start;
+  width: 0;
+  height: calc(100% - 6em);
+  padding-top: 0;
+  padding-bottom: 0;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 700px) {
+  .scrolling-sections .device-section {
+    top: 22em;
+    width: 100%;
+    height: calc(100% - 25em);
+  }
+}
+@media (max-width: 450px) {
+  .scrolling-sections .device-section {
+    top: 28em;
+    height: calc(100% - 32em);
+  }
+}
+.scrolling-sections .device-container {
+  position: sticky;
+  top: 12em;
+  z-index: 1;
+  grid-column: 2/span 1;
+  width: 250px;
+  aspect-ratio: 1/2;
+  border-radius: 2.5em;
+  overflow: hidden;
+  transition: transform 500ms ease-out;
+}
+@media (min-width: 701px) {
+  .scrolling-sections .device-container.active-device {
+    transform: scale(1.2);
+  }
+}
+@media (max-width: 700px) {
+  .scrolling-sections .device-container {
+    top: 2em;
+    grid-column: 1/span 1;
+    border-radius: 2.65em;
+  }
+}
+.scrolling-sections .mobile-device {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.scrolling-sections .scrolling-section:not(.scrolling-section-1) {
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .scrolling-sections .scrolling-section:not(.scrolling-section-1) .container {
+    padding: 22em 2em;
+  }
+}
+@media (max-width: 700px) {
+  .scrolling-sections .scrolling-section:not(.scrolling-section-1) .title-wrapper {
+    display: none;
+  }
+}
+.scrolling-sections .scrolling-section.fade-in {
+  opacity: 1;
+}
+.scrolling-sections .title {
+  max-width: 11em;
+  color: var(--color-white);
+}
+.scrolling-sections .title strong,
+.scrolling-sections .title b {
+  color: var(--color-secondary);
+}
+@media (max-width: 900px) {
+  .scrolling-sections .title {
+    font-size: 2.5em;
+  }
+}
+@media (max-width: 600px) {
+  .scrolling-sections .title {
+    font-size: 2em;
+  }
+}
+
+/*# sourceMappingURL=scrolling_sections.css.map */

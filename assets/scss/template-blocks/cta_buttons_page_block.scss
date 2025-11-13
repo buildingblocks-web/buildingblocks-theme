@@ -1,0 +1,26 @@
+.btns-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    font-family: 'Anton SC', 'Open Sans';
+    font-size: 1.25em;
+    
+    .btn {
+        display: block;
+        padding: 0.5em 0.75em;
+        background-color: transparent;
+        border: solid 2px;
+        border-color: var(--color-secondary);
+        color: var(--color-white);
+        text-decoration: none;
+        transition: border-color 300ms ease, color 300ms ease;
+    }  
+
+    .btn-link {
+        &:hover,
+        &:focus {
+            border-color: var(--color-white);
+            color: var(--color-secondary);
+        }
+    }
+}

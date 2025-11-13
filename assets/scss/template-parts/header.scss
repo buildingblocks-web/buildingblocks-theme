@@ -1,0 +1,205 @@
+@use '../template-blocks/cta_buttons.scss';
+
+.bb-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    color: var(--color-white);
+    
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 2em;
+        padding-bottom: 2em;
+    }
+
+    .bb-menu {
+        font-weight: 700;
+        font-size: 1.3em;
+
+        @media (max-width: 1200px) {
+            font-size: 1.1em;
+        }
+    }
+
+    .bb-menu-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5em;
+        font-weight: 500;
+
+        a {
+            transition: color 300ms ease;
+
+            &:hover,
+            &:focus {
+                color: var(--color-secondary);
+            }
+        }
+    }
+
+    .bb-mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 32px;
+        height: 32px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 11;
+
+        span {
+            width: 100%;
+            height: 3px;
+            background: var(--color-white);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        &.is-active {
+            span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            span:nth-child(2) {
+                opacity: 0;
+            }
+            span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+
+        @media (max-width: 1000px) {
+            display: flex;
+        }
+    }
+
+    .bb-header-block-menu_block,
+    .bb-header-block-cta_buttons {
+        @media (max-width: 1000px) {
+            display: none;
+        }
+    }
+
+    .bb-mobile-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 80%;
+        max-width: 400px;
+        height: 100vh;
+        background: var(--color-primary);
+        transform: translateX(100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 300ms ease, opacity 300ms ease, visibility 300ms ease;
+        z-index: 12;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 2em;
+
+        &.is-open {
+            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        ul, nav {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25em;
+        }
+
+        .bb-mobile-menu-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1em;
+            justify-content: flex-start;
+            margin-top: 2em;
+        }
+    }
+
+    a {
+        color: var(--color-white);
+        text-decoration: none;
+    }
+
+    .btn-wrapper {
+        &:hover,
+        &:focus {
+            .btn {
+                border-color: var(--color-secondary);
+                color: var(--color-secondary);
+            }
+        }
+    }
+
+    .logo-image {
+        @media (max-width: 1200px) {
+            max-width: 250px;
+        }
+
+        @media (max-width: 500px) {
+            max-width: 200px;
+        }
+    }
+
+    .btn {
+        @media (max-width: 1200px) {
+            font-size: 1.1em;
+        }
+    }
+
+    .bb-mobile-menu-close {
+        position: absolute;
+        top: 0.5em;
+        right: 0.5em;
+        overflow: hidden;
+        display: block;
+        width: 1em;
+        height: 1em;
+        text-indent: 4em;
+        background-color: transparent;
+        border: none;
+        font-size: 2em;
+
+        &::after {
+            content: '';
+            mask-image: url('/wp-content/themes/buildingblocks/assets/svgs/close.svg');
+            mask-repeat: no-repeat;
+            mask-size: contain;
+            mask-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-white);
+            transform: translate(0, 0);
+        }
+    }
+}
+
+body.admin-bar .bb-header {
+	top: 32px;
+
+    .bb-mobile-menu {
+        top: 32px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+	body.admin-bar .bb-header {
+		top: 46px;
+
+        .bb-mobile-menu {
+            top: 46px;
+        }
+	}
+}

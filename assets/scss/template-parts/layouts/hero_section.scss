@@ -1,0 +1,106 @@
+.hero-layout {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 0;
+        width: 150%;
+        height: 200%;
+        background-color: var(--color-primarydark);
+        background-image:linear-gradient(135deg, var(--color-mix) 0, var(--color-primarydark) 34%, var(--color-primary) 62%, var(--color-mix) 100%);
+        transform: translate(-50%, -50%);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 30em;
+        height: 30em;
+        background-image: url('/wp-content/themes/buildingblocks/assets/svgs/big-block.svg');
+        background-repeat: no-repeat;
+        background-size: contain;
+        transform: translate(20%, 44%);
+
+        @media (max-width: 500px) {
+            width: 15em;
+            height: 15em;
+        }
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        padding: 13em 3em;
+        padding-left: 9em;
+        color: var(--color-white);
+
+        @media (max-width: 1000px) {
+            padding-left: 4em;
+        }
+
+        @media (max-width: 500px) {
+            padding: 8em 3em;
+            padding-left: 2em;
+        }
+    }
+
+    &.image-hero {
+        .container {
+            display: grid;
+            align-items: center;
+            grid-template-columns: 3fr 2fr;
+            gap: 4em;
+            padding: 10em 3em;
+            padding-left: 9em;
+            padding-bottom: 0;
+        }
+
+        @media (max-width: 1000px) {
+            padding-left: 4em;
+        }
+
+        @media (max-width: 500px) {
+            padding: 8em 3em;
+            padding-left: 2em;
+            padding-bottom: 0;
+        }
+
+         &::after {
+            content: none;
+         }
+    }   
+
+    .bb-image-block {
+        max-width: 250px;
+    }
+
+    .title {
+        max-width: 10em;
+        color: var(--color-white);
+
+        strong,
+        b {
+            color: var(--color-secondary);
+        }
+
+        @media (max-width: 800px) {
+            font-size: 3em;
+        }
+
+        @media (max-width: 500px) {
+            font-size: 2.25em;
+        }
+    }
+
+    & + .desktop-scrollers {
+        position: relative;
+        z-index: 2;
+        margin-top: -5em;
+    }
+}

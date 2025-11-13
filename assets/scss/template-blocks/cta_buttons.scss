@@ -1,0 +1,16 @@
+.btns-wrapper-header {
+    font-family: 'Anton SC', 'Open Sans';
+    font-size: 1.25em;
+    
+    .btn-header {
+        padding: 0.5em 0.75em;
+        background-color: transparent;
+        border: solid 2px;
+        transition: border-color 300ms ease, color 300ms ease;
+
+        &:hover,
+        &:focus {
+            color: var(--color-secondary);
+        }
+    }
+}

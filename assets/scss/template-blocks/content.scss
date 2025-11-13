@@ -1,0 +1,11 @@
+.content-block {
+    p{
+       & + p {
+            margin-top: 1em;
+        }
+    }
+    
+    & + .btns-wrapper {
+        margin-top: 1em;
+    }
+}

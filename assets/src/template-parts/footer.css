@@ -1,0 +1,89 @@
+.bb-footer a {
+  text-decoration: none;
+}
+@media (max-width: 800px) {
+  .bb-footer .logo {
+    max-width: 200px;
+  }
+}
+.bb-footer .main-footer {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+.bb-footer .main-footer::before, .bb-footer .main-footer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 20em;
+  height: 20em;
+  background-image: url("/wp-content/themes/buildingblocks/assets/svgs/perfect-cubes.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: translate(-40%, 45%);
+}
+@media (max-width: 1100px) {
+  .bb-footer .main-footer::before, .bb-footer .main-footer::after {
+    width: 10em;
+    height: 10em;
+  }
+}
+.bb-footer .main-footer::after {
+  left: 100%;
+  transform: translate(-60%, 45%);
+}
+.bb-footer .content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4em;
+  padding-top: 1em;
+  padding-bottom: 2em;
+}
+@media (max-width: 800px) {
+  .bb-footer .content-wrapper {
+    gap: 0;
+  }
+}
+.bb-footer .bb-footer-block {
+  align-self: center;
+}
+.bb-footer .bb-menu-list {
+  display: flex;
+  gap: 2em;
+}
+@media (max-width: 800px) {
+  .bb-footer .bb-menu-list {
+    flex-direction: column;
+    gap: 0.5em;
+    text-align: center;
+  }
+}
+.bb-footer .bb-menu-list a, .bb-footer .bb-menu-list li {
+  font-size: 1.25em;
+  font-weight: 500;
+  color: var(--color-white);
+  transition: color 300ms ease;
+}
+@media (max-width: 800px) {
+  .bb-footer .bb-menu-list a, .bb-footer .bb-menu-list li {
+    font-size: 1em;
+    font-weight: 700;
+  }
+}
+.bb-footer .bb-menu-list a:hover, .bb-footer .bb-menu-list a:focus {
+  color: var(--color-secondary);
+}
+.bb-footer .copyright-footer {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  background-color: var(--color-white);
+  font-weight: 500;
+  text-align: center;
+}
+
+/*# sourceMappingURL=footer.css.map */

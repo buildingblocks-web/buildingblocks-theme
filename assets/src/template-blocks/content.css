@@ -1,0 +1,8 @@
+.content-block p + p {
+  margin-top: 1em;
+}
+.content-block + .btns-wrapper {
+  margin-top: 1em;
+}
+
+/*# sourceMappingURL=content.css.map */

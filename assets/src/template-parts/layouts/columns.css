@@ -1,0 +1,48 @@
+.column-layout.bg-color-primary, .column-layout.bg-color-darkprimary {
+  color: var(--color-white);
+}
+.column-layout .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--col-gap, 4em);
+  justify-content: var(--justify-content, center);
+  align-items: var(--align-items, center);
+  margin-top: var(--margin-top, 0);
+  margin-bottom: var(--margin-bottom, 0);
+  padding-top: var(--padding-top, 3em);
+  padding-bottom: var(--padding-bottom, 3em);
+}
+.column-layout .column {
+  flex: 0 0 calc(var(--col-width) - (var(--col-count) * var(--col-gap) - var(--col-gap)) / var(--col-count));
+  background-color: var(--col-bg, transparent);
+  align-self: var(--col-align, auto);
+}
+@media (max-width: 1200px) and (min-width: 801px) {
+  .column-layout .column {
+    flex: 0 0 calc(var(--col-width-lg) - var(--col-gap) / var(--col-count));
+  }
+  .column-layout .is-full-width-lg {
+    flex: 0 0 100%;
+  }
+}
+@media (max-width: 800px) and (min-width: 501px) {
+  .column-layout .column {
+    flex: 0 0 calc(var(--col-width-md) - var(--col-gap) / var(--col-count));
+  }
+  .column-layout .is-full-width-md {
+    flex: 0 0 100%;
+  }
+}
+@media (max-width: 500px) {
+  .column-layout .column {
+    flex: 0 0 calc(var(--col-width-sm) - var(--col-gap) / var(--col-count));
+  }
+  .column-layout .is-full-width-sm {
+    flex: 0 0 100%;
+  }
+}
+.column-layout .is-full-width-default {
+  flex: 0 0 100%;
+}
+
+/*# sourceMappingURL=columns.css.map */

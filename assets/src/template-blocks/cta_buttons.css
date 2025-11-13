@@ -1,0 +1,15 @@
+.btns-wrapper-header {
+  font-family: "Anton SC", "Open Sans";
+  font-size: 1.25em;
+}
+.btns-wrapper-header .btn-header {
+  padding: 0.5em 0.75em;
+  background-color: transparent;
+  border: solid 2px;
+  transition: border-color 300ms ease, color 300ms ease;
+}
+.btns-wrapper-header .btn-header:hover, .btns-wrapper-header .btn-header:focus {
+  color: var(--color-secondary);
+}
+
+/*# sourceMappingURL=cta_buttons.css.map */

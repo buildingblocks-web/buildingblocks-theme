@@ -1,0 +1,104 @@
+.hero-layout {
+  position: relative;
+  overflow: hidden;
+}
+.hero-layout::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 150%;
+  height: 200%;
+  background-color: var(--color-primarydark);
+  background-image: linear-gradient(135deg, var(--color-mix) 0, var(--color-primarydark) 34%, var(--color-primary) 62%, var(--color-mix) 100%);
+  transform: translate(-50%, -50%);
+}
+.hero-layout::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30em;
+  height: 30em;
+  background-image: url("/wp-content/themes/buildingblocks/assets/svgs/big-block.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: translate(20%, 44%);
+}
+@media (max-width: 500px) {
+  .hero-layout::after {
+    width: 15em;
+    height: 15em;
+  }
+}
+.hero-layout .container {
+  position: relative;
+  z-index: 1;
+  padding: 13em 3em;
+  padding-left: 9em;
+  color: var(--color-white);
+}
+@media (max-width: 1000px) {
+  .hero-layout .container {
+    padding-left: 4em;
+  }
+}
+@media (max-width: 500px) {
+  .hero-layout .container {
+    padding: 8em 3em;
+    padding-left: 2em;
+  }
+}
+.hero-layout.image-hero .container {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 3fr 2fr;
+  gap: 4em;
+  padding: 10em 3em;
+  padding-left: 9em;
+  padding-bottom: 0;
+}
+@media (max-width: 1000px) {
+  .hero-layout.image-hero {
+    padding-left: 4em;
+  }
+}
+@media (max-width: 500px) {
+  .hero-layout.image-hero {
+    padding: 8em 3em;
+    padding-left: 2em;
+    padding-bottom: 0;
+  }
+}
+.hero-layout.image-hero::after {
+  content: none;
+}
+.hero-layout .bb-image-block {
+  max-width: 250px;
+}
+.hero-layout .title {
+  max-width: 10em;
+  color: var(--color-white);
+}
+.hero-layout .title strong,
+.hero-layout .title b {
+  color: var(--color-secondary);
+}
+@media (max-width: 800px) {
+  .hero-layout .title {
+    font-size: 3em;
+  }
+}
+@media (max-width: 500px) {
+  .hero-layout .title {
+    font-size: 2.25em;
+  }
+}
+.hero-layout + .desktop-scrollers {
+  position: relative;
+  z-index: 2;
+  margin-top: -5em;
+}
+
+/*# sourceMappingURL=hero_section.css.map */
